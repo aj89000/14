@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" manifest="cache.appcache">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>afterglow</title>
+    <!-- This page carries its own styles and starts its own module, and it
+         loads NOTHING else. That duplicates a little of style.css, and it is
+         deliberate: every subresource is one more allocation and one more
+         timing shift in the process that core.js is about to groom, and this
+         exploit is decided by exactly that. The landing page may use the
+         shared stylesheet; this one may not. -->
+    <style>
+:root {
+  --bg: #050914;
+  --panel: rgba(10, 19, 36, .94);
+  --sunk: rgba(5, 12, 25, .92);
+  --line: rgba(55, 157, 220, .28);
+  --fg: #c9d9ec;
+  --bright: #f2f8ff;
+  --dim: #829bb8;
+  --faint: #52677f;
+  --ok: #48e6b0;
+  --bad: #ff647c;
+  --warn: #ffc66d;
+  --sans: "Segoe UI", system-ui, sans-serif;
+  --mono: Consolas, "DejaVu Sans Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 var(--sans);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(0, 126, 220, .20), transparent 48%),
+    radial-gradient(ellipse at 90% 90%, rgba(0, 220, 190, .08), transparent 40%),
+    linear-gradient(145deg, #071426, #030711 70%);
+}
+
+#brand {
+  position: relative;
+  padding: 22px 15px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(100deg, rgba(7, 22, 42, .98), rgba(10, 38, 65, .92), rgba(5, 16, 32, .98));
+  text-align: center;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, .35);
+}
+
+#brand b {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--bright);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: .22em;
+  text-shadow: 0 0 20px rgba(39, 174, 255, .48);
+}
+
+#brand b::before {
+  content: "AJ-14";
+  padding: 5px 12px;
+  border: 1px solid rgba(66, 201, 255, .55);
+  border-radius: 6px;
+  background: rgba(0, 145, 220, .13);
+  color: #54d8ff;
+  font-size: 16px;
+  letter-spacing: .12em;
+}
+
+#brand::after {
+  content: "GOLDHEN    PLAYSTATION 4";
+  display: block;
+  margin-top: 8px;
+  color: var(--dim);
+  font: 11px/1.4 var(--mono);
+  letter-spacing: .28em;
+}
+
+#ramBox {
+  overflow: hidden;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(4, 12, 25, .88);
+  color: var(--ok);
+  font: 12px/1.5 var(--mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#spin {
+  position: fixed;
+  top: calc(50% + 20px);
+  left: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border: 4px solid rgba(65, 150, 210, .18);
+  border-top-color: #43d9ff;
+  border-right-color: var(--ok);
+  border-radius: 50%;
+  box-shadow: 0 0 25px rgba(36, 180, 255, .2);
+  animation: spin .9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+#msg {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: none;
+  text-align: center;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+#state, #out { display: none; }
+
+body.done #spin,
+body.fail #spin { display: none; }
+
+body.fail #msg {
+  display: block;
+  color: var(--bad);
+}
+
+body.done #msg {
+  display: block;
+  color: var(--ok);
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+body.log {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+body.log #spin,
+body.log #msg { display: none; }
+
+body.log #wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 25px 5% 34px;
+}
+
+body.log #state {
+  display: block;
+  margin: 0 0 16px;
+  padding: 15px 20px;
+  border: 1px solid rgba(52, 190, 245, .30);
+  border-left: 4px solid #38cfff;
+  border-radius: 8px;
+  background: linear-gradient(100deg, rgba(10, 38, 65, .9), rgba(7, 19, 37, .8));
+  color: #e7f6ff;
+  font-size: 23px;
+  font-weight: 750;
+  text-shadow: 0 0 16px rgba(40, 180, 255, .25);
+}
+
+body.log #out {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background:
+    linear-gradient(135deg, rgba(9, 24, 43, .94), rgba(3, 10, 22, .96));
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, .30),
+    inset 0 0 30px rgba(20, 110, 170, .05);
+  color: #c8d9ed;
+  font: 14px/1.8 var(--mono);
+  white-space: pre-wrap;
+}
+
+#out .ok { color: var(--ok); font-weight: 700; }
+#out .bad { color: var(--bad); font-weight: 700; }
+#out .warn { color: var(--warn); font-weight: 700; }
+
+.notice {
+  margin: 1em 0;
+  padding: 16px 20px;
+  border: 1px solid rgba(255, 100, 124, .7);
+  border-left: 4px solid var(--bad);
+  border-radius: 8px;
+  background: rgba(80, 16, 30, .65);
+  color: #ff9aaa;
+  font: 700 18px/1.5 var(--sans);
+}
+
+.byline {
+  position: fixed;
+  bottom: 10px;
+  left: 16px;
+  margin: 0;
+  color: var(--faint);
+  font: 10px/1 var(--mono);
+  letter-spacing: .08em;
+}
+
+.ok { color: var(--ok); }
+.bad { color: var(--bad); }
+.warn { color: var(--warn); }
+
+code { color: #8bdcff; }
+
+@media (max-height: 650px) {
+  body.log #wrap { padding-top: 12px; }
+  body.log #state { margin-bottom: 9px; padding: 9px 14px; font-size: 19px; }
+  body.log #out { padding: 12px 18px; font-size: 12px; line-height: 1.55; }
+  #brand { padding: 12px; }
+}
+    
+/* AJ OFFICE IDENTITY START */
+#brand {
+  padding: 24px 15px 18px;
+  background:
+    radial-gradient(ellipse at center, rgba(0, 145, 220, .23), transparent 65%),
+    linear-gradient(100deg, #061326, #102b49, #061326);
+}
+
+#brand b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  font-size: 0;
+  letter-spacing: 0;
+}
+
+#brand b::before {
+  content: "AJ";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 2px solid #45d8ff;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #123c60, #071629);
+  color: #65e4ff;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  box-shadow: 0 0 22px rgba(40, 190, 255, .35);
+}
+
+#brand b::after {
+  content: "مكتب أحمد جاسم";
+  display: inline-block;
+  color: #ffffff;
+  font-size: 31px;
+  font-weight: 850;
+  letter-spacing: 0;
+  direction: rtl;
+  text-shadow: 0 0 20px rgba(50, 190, 255, .38);
+}
+
+#brand::after {
+  content: "أجهزة وألعاب    PS4    PS5    XBOX\A 07735884550  |  07711013600";
+  display: block;
+  margin-top: 12px;
+  color: #70dcff;
+  font: 12px/1.9 var(--sans);
+  letter-spacing: .04em;
+  white-space: pre-line;
+  direction: rtl;
+}
+/* AJ OFFICE IDENTITY END */
+
+/* AJ OFFICE ALIGNMENT V2 */
+
+#brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 20px 15px;
+  text-align: center;
+}
+
+#brand b {
+  order: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 18px;
+  margin: 0;
+  font-size: 0;
+  direction: rtl;
+}
+
+#brand b::before {
+  flex: 0 0 60px;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  font-size: 25px;
+}
+
+#brand b::after {
+  font-size: 30px;
+  line-height: 1.4;
+  white-space: nowrap;
+  direction: rtl;
+}
+
+#brand::before {
+  order: 2;
+  content: "أجهزة وألعاب    PS4    PS5    XBOX";
+  display: block;
+  width: 100%;
+  margin: 0;
+  color: #70dcff;
+  font: 14px/1.8 var(--sans);
+  text-align: center;
+  direction: rtl;
+  letter-spacing: 0;
+}
+
+#brand::after {
+  order: 3;
+  content: "07735884550    07711013600";
+  display: block;
+  width: 100%;
+  margin: 0;
+  color: #ffffff;
+  font: 14px/1.8 var(--mono);
+  text-align: center;
+  direction: ltr;
+  letter-spacing: .04em;
+}
+
+/* END AJ OFFICE ALIGNMENT V2 */
+</style>
+  </head>
+  <body>
+    <!-- jb.js owns the body class: .log while the step log is shown, .done or
+         .fail once the chain has settled. The ids below are its contract --
+         #ramBox, #msg, #state and #out are read by name. -->
+    <div id="brand"><b>afterglow</b></div>
+    <div id="ramBox">RAM: checking...</div>
+    <div id="spin"></div>
+    <div id="msg">Restart your console</div>
+    <div id="wrap">
+      <div id="state"></div>
+      <div id="out"></div>
+    </div>
+    <p class="byline">by well0nez/m0zz</p>
+    <script type="module">
+      import "./jb.js";
+    </script>
+  </body>
+</html>

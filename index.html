@@ -1,0 +1,69 @@
+<!doctype html>
+<html class="landing" lang="ar" dir="rtl" manifest="cache.appcache">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#030712" />
+    <title>AJ-14 Ultimate Edition | مكتب احمد جاسم</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- The approved AJ-14 poster is the full-screen background.
+         launch.js contracts (pick, auto, count, cache, payload values) stay intact. -->
+    <main class="screen">
+      <section class="control-panel" aria-label="لوحة تشغيل AJ-14">
+        <div class="panel-heading">
+          <div class="heading-copy">
+            <span class="panel-kicker">AJ-14 ULTIMATE · FIRMWARE 14.00</span>
+            <h1>اختر وضع التشغيل</h1>
+          </div>
+          <span class="panel-state"><i></i> نظام التشغيل جاهز</span>
+        </div>
+
+        <form class="pick" id="pick">
+          <div class="controls-row">
+            <div class="payload-options" role="group" aria-label="اختيار payload">
+              <label class="opt">
+                <input type="radio" name="payload" value="hen" />
+                <span class="choice-content">
+                  <strong>PS4 HEN</strong>
+                  <small>وضع HEN الأساسي</small>
+                </span>
+                <span class="choice-check" aria-hidden="true"></span>
+              </label>
+              <label class="opt selected">
+                <input type="radio" name="payload" value="goldhen" checked />
+                <span class="choice-content">
+                  <strong>GoldHEN</strong>
+                  <small>الخيار الموصى به للتشغيل</small>
+                </span>
+                <span class="choice-badge">RECOMMENDED</span>
+                <span class="choice-check" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <label class="opt opt-auto">
+              <input type="checkbox" id="auto" checked />
+              <span class="auto-copy">
+                <strong>التشغيل التلقائي</strong>
+                <small>البدء بعد العدّ التنازلي</small>
+              </span>
+              <span class="toggle-track" aria-hidden="true"><span></span></span>
+            </label>
+
+            <div class="action-area">
+              <button class="btn" type="submit">
+                <span class="btn-main">ابدأ التشغيل</span>
+                <span class="btn-sub">START EXPLOIT</span>
+                <span class="btn-arrow" aria-hidden="true">‹</span>
+              </button>
+              <p class="count" id="count" aria-live="polite"></p>
+              <p class="count cache-note" id="cache" aria-live="polite"></p>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+    <script src="launch.js"></script>
+  </body>
+</html>
