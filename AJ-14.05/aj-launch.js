@@ -91,11 +91,15 @@
 
   startButton.disabled = false;
   if (fw.major === 14 && fw.minor === 4) {
-    noticeEl.textContent = "ملاحظة التوافق: مسار 14.04 الحالي لا يدعم PS4 Pro حسب توثيق المصدر.";
+    noticeEl.textContent = "ملاحظة التوافق: مسار 14.04 الحالي لا يدعم PS4 Pro حسب توثيق المصدر. تأكد من طراز جهازك قبل المتابعة.";
+    setStatus("يتطلب تأكيد التوافق", "اضغط ابدأ التشغيل بعد التأكد من أن جهازك ليس PS4 Pro.");
+    return;
   } else if (fw.major === 14 && fw.minor === 5) {
     noticeEl.textContent = "14.05 تجريبي: توجد إفادة اختبار على PS4 Slim، ولم يتم التحقق من جميع الطرازات.";
+    setStatus("مسار تجريبي", "اضغط ابدأ التشغيل فقط بعد مراجعة التنبيه.");
+    return;
   } else {
     noticeEl.textContent = "سيتم اختيار مسار التشغيل تلقائياً وفق إصدار النظام.";
+    beginCountdown();
   }
-  beginCountdown();
 })();

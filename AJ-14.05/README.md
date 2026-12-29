@@ -26,3 +26,7 @@
 - محاولة إغلاق المتصفح بعد نجاح GoldHEN تعتمد على سماح متصفح PS4 باستدعاء `window.close()`، ولا يمكن ضمانها دون اختبار فعلي.
 
 راجع `UPSTREAM/README.md` و`UPSTREAM/LICENSE` لمصدر المحرك وشروطه.
+ 
+## Startup behavior
+
+For the listed 9.00–14.02 routes, the AJ page starts a three-second countdown automatically. The 14.04 and 14.05 routes require a manual press of **ابدأ التشغيل** after the compatibility warning; both still use the three-second cancellable countdown. This avoids silently starting a route that has a documented model limitation or experimental status.
