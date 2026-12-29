@@ -1,9 +1,11 @@
 ﻿CACHE MANIFEST
-# ps4-jb 9.00-14.05 (rev 49)
+# ps4-jb 9.00-14.05 (rev AJ-01)
 
 ./
 src/main.js?v=ghb19
 index.html
+aj-ui.css
+aj-bridge.js
 js/chain_afunix.js
 js/core.js
 js/int64.js

@@ -1,8 +1,10 @@
 ﻿CACHE MANIFEST
-# rev 23
+# rev AJ-01
 # rev 6
 
 index.html
+../aj-ui.css
+../aj-bridge.js
 f.ttf
 goldhen.bin
 rpc_worker.js
