@@ -1,0 +1,16 @@
+﻿CACHE MANIFEST
+# rev AJ-01
+# rev 6
+
+index.html
+../aj-ui.css
+../aj-bridge.js
+f.ttf
+goldhen.bin
+rpc_worker.js
+
+NETWORK:
+*
+
+FALLBACK:
+index.html index.html

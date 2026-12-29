@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl" manifest="cache.appcache">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#06111f">
+  <title>AJ-14 | مكتب أحمد جاسم</title>
+  <link rel="stylesheet" href="aj-style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">AJ</div>
+        <div class="brand-copy">
+          <span>PLAYSTATION SYSTEMS</span>
+          <strong>مكتب أحمد جاسم</strong>
+        </div>
+      </div>
+      <div class="top-tag"><i></i> GOLDHEN HOST</div>
+    </header>
+
+    <main class="main-layout">
+      <section class="hero-panel">
+        <div class="eyebrow"><span></span> AJ CONSOLE CONTROL / 01</div>
+        <h1>منصة تشغيل <em>GoldHEN</em></h1>
+        <p class="hero-copy">بيئة تشغيل مخصصة لجهاز PlayStation 4، بواجهة AJ مستقلة ومحرك تشغيل منفصل.</p>
+
+        <div class="readout-grid">
+          <div class="readout">
+            <span>إصدار النظام</span>
+            <strong id="firmwareValue">جارٍ الفحص</strong>
+          </div>
+          <div class="readout">
+            <span>المنصة</span>
+            <strong id="platformValue">PlayStation 4</strong>
+          </div>
+          <div class="readout">
+            <span>الحمولة</span>
+            <strong>GoldHEN</strong>
+          </div>
+        </div>
+
+        <div class="launch-area">
+          <div class="launch-copy">
+            <span class="launch-label">تشغيل تلقائي</span>
+            <strong id="countdownValue">التحقق من توافق الجهاز</strong>
+            <small id="statusText">يتم فحص إصدار النظام قبل بدء المحرك.</small>
+          </div>
+          <div class="launch-actions">
+            <button id="startButton" type="button" disabled>ابدأ التشغيل</button>
+            <button id="cancelButton" type="button" hidden>إلغاء</button>
+          </div>
+        </div>
+        <div id="noticeText" class="notice" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside class="compat-panel">
+        <div class="panel-heading">
+          <span>COMPATIBILITY</span>
+          <b>التوافق</b>
+        </div>
+        <div class="compat-row">
+          <span>9.00 – 14.02</span>
+          <strong class="state-ready">مسارات متاحة</strong>
+        </div>
+        <div class="compat-row">
+          <span>14.04</span>
+          <strong class="state-ready">متاح مع قيد Pro</strong>
+        </div>
+        <div class="compat-row">
+          <span>14.05</span>
+          <strong class="state-test">تجريبي</strong>
+        </div>
+        <div class="compat-note">
+          <b>تنبيه 14.04</b>
+          <p>مسار 14.04 الحالي لا يدعم PS4 Pro وفق ملاحظات المصدر.</p>
+        </div>
+        <div class="compat-note experimental">
+          <b>تنبيه 14.05</b>
+          <p>توفره مجتمعي وتجريبي؛ توجد إفادة اختبار على PS4 Slim، ولم يتم التحقق منه على جميع الطرازات.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>AJ • مكتب أحمد جاسم</span>
+      <span>واجهة مستقلة / محرك منفصل</span>
+    </footer>
+  </div>
+  <script src="aj-launch.js"></script>
+</body>
+</html>
